@@ -1,0 +1,23 @@
+[project]
+name = "vision-ai"
+version = "1.0.0"
+description = "Microservicio local de inferencia YOLOv8 para Vision Minimarket"
+requires-python = ">=3.11"
+dependencies = [
+    "ultralytics>=8.3.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "opencv-python>=4.10.0",
+    "numpy>=1.26.0",
+    "pydantic>=2.9.0",
+]
+
+[project.scripts]
+start-ai = "main:start"
+
+[tool.setuptools]
+packages = ["api", "camera", "inference"]
+py-modules = ["main"]
+
+[tool.pyinstaller]
+# pyinstaller --onefile api/server.py --add-data models/yolov8.pt:models --name vision-ai-server

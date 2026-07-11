@@ -1,0 +1,74 @@
+@use 'variables' as *;
+
+// ── Layout (igual que detail-page) ───────────────────────────────────────────
+.page  { display: flex; flex-direction: column; gap: $spacing-lg; }
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  .back    { flex-shrink: 0; }
+  .title   { flex: 1; margin: 0; padding: 0; font-size: $font-size-xl; line-height: 1; color: $color-primary; align-self: center; }
+  .actions { display: flex; gap: $spacing-sm; flex-shrink: 0; }
+}
+
+.card {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.sectionTitle {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $color-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding-bottom: $spacing-sm;
+  border-bottom: 1px solid $color-border;
+}
+
+// ── Form elements ─────────────────────────────────────────────────────────────
+.form { display: flex; flex-direction: column; gap: $spacing-lg; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-md; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: $spacing-md; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text-secondary;
+}
+
+.select {
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  outline: none;
+  width: 100%;
+  &:focus { border-color: $color-primary; }
+}
+
+.error { font-size: $font-size-xs; color: $color-danger; }
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}
+
+.notFound {
+  text-align: center;
+  padding: $spacing-2xl;
+  color: $color-text-secondary;
+}

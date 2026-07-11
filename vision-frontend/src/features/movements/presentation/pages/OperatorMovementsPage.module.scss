@@ -1,0 +1,36 @@
+@use '@shared/styles/variables' as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+
+  h2 {
+    color: $color-primary;
+  }
+}
+
+.adjBtns {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.in {
+  color: $color-success;
+  font-weight: 600;
+}
+
+.out {
+  color: $color-danger;
+  font-weight: 600;
+}
+
+.productList {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}

@@ -1,0 +1,19 @@
+@use '@shared/styles/form-page' as *;
+
+// Two-column layout: image sidebar + fields
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  > * { flex: 1; }
+}
+
+.main { display: flex; flex-direction: column; gap: 24px; }

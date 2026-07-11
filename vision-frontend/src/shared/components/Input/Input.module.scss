@@ -1,0 +1,35 @@
+@use '@shared/styles/variables' as *;
+
+.wrapper { display: flex; flex-direction: column; gap: 4px; }
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $color-text-secondary;
+}
+
+.input {
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  color: $color-text-primary;
+  font-size: $font-size-md;
+  width: 100%;
+  transition: $transition;
+  outline: none;
+
+  &::placeholder { color: $color-text-muted; }
+
+  &:focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.15);
+  }
+}
+
+.hasError { border-color: $color-danger !important; }
+
+.error {
+  font-size: $font-size-xs;
+  color: $color-danger;
+}

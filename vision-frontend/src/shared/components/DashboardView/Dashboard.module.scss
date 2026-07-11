@@ -1,0 +1,668 @@
+@use 'sass:color';
+@use '@shared/styles/variables' as *;
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressLoad {
+  from {
+    width: 0%;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes dashDraw {
+  from {
+    stroke-dashoffset: 220px;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+  padding: $spacing-lg;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+// ── Filter Bar ──
+.filterBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: $spacing-md;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.pageTitleWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.pageTitle {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  color: $color-primary;
+}
+
+.pageSubtitle {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin: $spacing-xs 0 0 0;
+}
+
+.filterControls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.customDateRange {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: 500;
+}
+
+.dateInput {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: $radius-md;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  padding: 6px 10px;
+  outline: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+
+  &:focus {
+    border-color: rgba($color-primary, 0.3);
+    background: rgba(30, 41, 59, 0.6);
+  }
+
+  &::-webkit-calendar-picker-indicator {
+    filter: invert(1) opacity(0.5);
+    cursor: pointer;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+.clearBtn {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: $color-danger;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: $radius-full;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.45);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ── KPIs Grid ──
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: $spacing-lg;
+}
+
+.statCard {
+  display: flex !important;
+  align-items: center;
+  gap: $spacing-md;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.55) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.03) 100%);
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($color-primary, 0.3) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+    .statIconGlow {
+      opacity: 0.45;
+      transform: scale(1.3);
+    }
+  }
+}
+
+.statIconWrapper {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(var(--icon-color), 0.1);
+  border: 1px solid rgba(var(--icon-color), 0.15);
+}
+
+.statIconGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--icon-color);
+  opacity: 0.15;
+  filter: blur(8px);
+  animation: pulseGlow 3s infinite ease-in-out;
+  transition: all 0.3s ease;
+}
+
+.statIcon {
+  color: var(--icon-color);
+  position: relative;
+  z-index: 2;
+}
+
+.statContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.statValue {
+  font-size: 26px;
+  font-weight: 700;
+  color: $color-text-primary;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+.statTrend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+// ── Charts Grid ──
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: $spacing-lg;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartCard {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.35) 0%, rgba(15, 23, 42, 0.45) 100%) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chartTitle {
+  font-size: $font-size-md;
+  font-weight: 600;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+.chartBadge {
+  font-size: 11px;
+  color: $color-text-secondary;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 3px 8px;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chartWrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+// ── SVG Smooth Line Chart ──
+.lineChartSvg {
+  width: 100%;
+  height: 100%;
+  max-height: 190px;
+  overflow: visible;
+}
+
+.chartAreaPath {
+  opacity: 0.85;
+}
+
+.chartLinePath {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: dashDraw 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.chartPointGroup {
+  cursor: pointer;
+  
+  &:hover {
+    .chartDot {
+      r: 7;
+      fill: $color-primary;
+      stroke: #fff;
+    }
+    .chartValueLabel {
+      opacity: 1;
+      font-size: 10.5px;
+      font-weight: 700;
+      fill: #fff;
+    }
+  }
+}
+
+.chartDot {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chartXLabel {
+  font-size: 10px;
+  fill: $color-text-secondary;
+  font-weight: 500;
+}
+
+.chartValueLabel {
+  font-size: 9.5px;
+  fill: $color-text-secondary;
+  font-weight: 600;
+  opacity: 0.65;
+  transition: all 0.2s ease;
+}
+
+// ── Donut Chart ──
+.donutContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: $spacing-lg;
+  flex: 1;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+}
+
+.donutWrapper {
+  width: 135px;
+  height: 135px;
+  position: relative;
+}
+
+.donutSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.donutSlice {
+  stroke-dasharray: 220px;
+  animation: dashDraw 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transition: stroke-width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    stroke-width: 10;
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.15));
+  }
+}
+
+.donutCenterLabel {
+  font-size: 9px;
+  font-weight: 600;
+  fill: $color-text-secondary;
+  letter-spacing: 0.08em;
+}
+
+.donutCenterValue {
+  font-size: 11px;
+  font-weight: 700;
+  fill: $color-text-primary;
+}
+
+.donutLegend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 130px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+}
+
+.legendPill {
+  width: 9px;
+  height: 9px;
+  border-radius: $radius-full;
+  display: inline-block;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+}
+
+.legendMethod {
+  color: $color-text-secondary;
+  flex: 1;
+}
+
+.legendPct {
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.emptyDonut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 180px;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  gap: $spacing-xs;
+}
+
+.emptyIcon {
+  color: $color-text-muted;
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+// ── Bottom Row (Products & Alerts) ──
+.bottomRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-lg;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bottomCard {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.35) 0%, rgba(15, 23, 42, 0.45) 100%) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $color-text-primary;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+  span {
+    color: $color-text-primary;
+  }
+}
+
+.emptyContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl 0;
+}
+
+.noData {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin: 0;
+  font-style: italic;
+}
+
+// ── Top Products List ──
+.productsList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.productItem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.productMainInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.productBadge {
+  width: 24px;
+  height: 24px;
+  border-radius: $radius-sm;
+  background: rgba($color-primary, 0.1);
+  border: 1px solid rgba($color-primary, 0.15);
+  color: $color-primary;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.productText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.productName {
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+  font-weight: 600;
+}
+
+.productPrice {
+  color: $color-text-secondary;
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+.productQty {
+  color: $color-primary;
+  font-weight: 700;
+  font-size: $font-size-sm;
+}
+
+.progressBarBg {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: $radius-full;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, $color-primary 0%, color.adjust($color-primary, $lightness: 15%) 100%);
+  border-radius: $radius-full;
+  animation: progressLoad 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+// ── Low Stock Alerts ──
+.alertList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alertItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-sm;
+  background: rgba(239, 68, 68, 0.03);
+  border: 1px solid rgba(239, 68, 68, 0.08);
+  border-radius: $radius-md;
+  gap: $spacing-sm;
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.06);
+    border-color: rgba(239, 68, 68, 0.2);
+    transform: translateX(3px);
+  }
+}
+
+.alertBadgeLeft {
+  width: 4px;
+  height: 24px;
+  background: $color-danger;
+  border-radius: $radius-full;
+}
+
+.alertMeta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.alertProdName {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: 600;
+}
+
+.alertStockNum {
+  font-size: 11px;
+  color: $color-danger;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.stockWarningBadge {
+  font-size: 10px;
+  font-weight: 600;
+  color: $color-text-secondary;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 3px 8px;
+  border-radius: $radius-sm;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.alertMoreContainer {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.alertMore {
+  font-size: 11px;
+  color: $color-text-secondary;
+  font-style: italic;
+  font-weight: 500;
+}

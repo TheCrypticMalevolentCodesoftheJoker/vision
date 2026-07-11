@@ -1,0 +1,9 @@
+@use '@shared/styles/variables' as *;
+
+.card {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+}
+
+.pad { padding: $spacing-lg; }

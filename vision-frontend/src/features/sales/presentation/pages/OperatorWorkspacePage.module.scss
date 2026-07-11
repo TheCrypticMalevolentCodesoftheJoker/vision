@@ -1,0 +1,406 @@
+@use '@shared/styles/variables' as *;
+
+// Altura exacta: viewport - header(60px) - padding top+bottom del main (32px*2)
+$header-h: 60px;
+
+.workspace {
+  display: grid;
+  grid-template-columns: 2fr 0.8fr;
+  gap: $spacing-lg;
+  height: calc(100vh - #{$header-h} - #{$spacing-xl * 2});
+  min-height: 0;
+}
+
+// ── Panel izquierdo: cámara ──────────────────────────────────────
+.cameraPanel {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cameraHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.cameraControls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.reloadBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-md;
+  background: $color-primary;
+  border: none;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: background 0.15s;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+.cameraBox {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: #0d0d0d;
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.35s ease;
+  }
+}
+
+.noCameraBox {
+  background: rgba(245, 158, 10, 0.02) !important;
+  border: 1px dashed rgba(245, 158, 10, 0.2) !important;
+}
+
+.deviceBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: $radius-sm;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  height: 24px;
+  box-sizing: border-box;
+
+  &.gpu {
+    background: rgba($color-success, 0.12);
+    color: $color-success;
+    border: 1px solid rgba($color-success, 0.2);
+  }
+
+  &.cpu {
+    background: rgba($color-secondary, 0.15);
+    color: $color-text-secondary;
+    border: 1px solid rgba($color-secondary, 0.25);
+  }
+}
+
+
+.videoReady {
+  opacity: 1;
+}
+
+.videoLoading {
+  opacity: 0;
+}
+
+.cameraWaiting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.liveDot {
+  position: absolute;
+  top: $spacing-md;
+  right: $spacing-md;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: $color-success;
+  animation: pulse 1.5s infinite;
+  z-index: 10;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba($color-success, 0.7); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 6px rgba($color-success, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba($color-success, 0); }
+}
+
+.scanOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.scanLine {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: $color-primary;
+  box-shadow: 0 0 8px $color-primary;
+  animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+  0%   { top: 0%; }
+  50%  { top: 100%; }
+  100% { top: 0%; }
+}
+
+.scanLabel {
+  color: #fff;
+  font-weight: 600;
+  font-size: $font-size-sm;
+  background: rgba(0, 0, 0, 0.6);
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+// ── Panel derecho: carrito ───────────────────────────────────────
+.salePanel {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.saleHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  border-bottom: 1px solid $color-border;
+  padding-bottom: $spacing-md;
+  flex-shrink: 0;
+}
+
+.panelTitle {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+}
+
+.itemCount {
+  background: $color-primary;
+  color: #fff;
+  font-size: $font-size-xs;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  min-width: 22px;
+  text-align: center;
+}
+
+// Área de items: crece y hace scroll interno
+.cartItems {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  &::-webkit-scrollbar { width: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb { background: $color-border; border-radius: $radius-full; }
+}
+
+.emptyCart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  color: $color-text-muted;
+  text-align: center;
+
+  p { margin: 0; font-size: $font-size-sm; }
+}
+
+.cartItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  background: $color-bg;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+}
+
+.cartName {
+  flex: 1;
+  font-weight: 500;
+  font-size: $font-size-sm;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cartControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qtyBtn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg-card;
+  color: $color-text-primary;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
+
+  &:hover { background: $color-border; }
+}
+
+.qtyInput {
+  width: 36px;
+  height: 24px;
+  text-align: center;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-bg-card;
+  color: $color-text-primary;
+  font-size: $font-size-sm;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+}
+
+.cartPrice {
+  font-weight: 600;
+  font-size: $font-size-sm;
+  min-width: 64px;
+  text-align: right;
+}
+
+.removeBtn {
+  background: transparent;
+  border: none;
+  color: $color-text-muted;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  border-radius: $radius-sm;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $color-danger;
+    background: rgba($color-danger, 0.08);
+  }
+}
+
+// ── Totales ──────────────────────────────────────────────────────
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  padding-top: $spacing-md;
+  border-top: 1px solid $color-border;
+  flex-shrink: 0;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: $font-size-sm;
+  color: $color-text-muted;
+
+  &.grand {
+    font-size: $font-size-lg;
+    font-weight: 700;
+    color: $color-text-primary;
+    padding-top: $spacing-xs;
+  }
+}
+
+// ── Método de pago ───────────────────────────────────────────────
+.paymentSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  flex-shrink: 0;
+}
+
+.payLabel {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+.payBtns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-xs;
+}
+
+.payBtn {
+  padding: 7px $spacing-xs;
+  border: 1px solid $color-border;
+  background: $color-bg;
+  color: $color-text-secondary;
+  font-size: $font-size-xs;
+  font-weight: 500;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:hover {
+    border-color: $color-text-muted;
+    color: $color-text-primary;
+  }
+
+  &.payActive {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: #fff;
+    font-weight: 600;
+  }
+}

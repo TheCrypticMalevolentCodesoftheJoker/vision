@@ -1,0 +1,9 @@
+path: D:\Proyectos\Vision\data\05_splits
+train: train/images
+val: val/images
+names:
+  0: galleta_margarita_41g
+  1: fideos_don_victorio_codo_250g
+  2: mazamorra_morada_umsha_125g
+  3: kizspo_papitas_130g_picante
+  4: te_mc_colins_sobre

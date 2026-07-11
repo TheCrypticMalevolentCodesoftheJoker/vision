@@ -1,0 +1,55 @@
+@use '@shared/styles/variables' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: $spacing-lg;
+}
+
+.dialog {
+  width: 100%;
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-lg;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-lg;
+  border-bottom: 1px solid $color-border;
+}
+
+.title { font-size: $font-size-lg; font-weight: 600; }
+
+.closeBtn {
+  padding: 4px;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  &:hover { background: $color-bg-hover; color: $color-text-primary; }
+}
+
+.body {
+  padding: $spacing-lg;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.footer {
+  padding: $spacing-md $spacing-lg;
+  border-top: 1px solid $color-border;
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+}

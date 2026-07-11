@@ -1,0 +1,172 @@
+@use '@shared/styles/variables' as *;
+
+.sidebar {
+  width: $sidebar-width;
+  min-width: $sidebar-width;
+  background: $sidebar-bg;
+  border-right: 1px solid $sidebar-border;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.2s ease, min-width 0.2s ease;
+  overflow: hidden;
+}
+
+.collapsed {
+  width: 56px;
+  min-width: 56px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $spacing-md;
+  border-bottom: 1px solid $sidebar-border;
+  height: 60px;
+  min-height: 60px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: $spacing-sm;
+  overflow: hidden;
+}
+
+.brandLogo {
+  height: 35px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brandName {
+  font-size: $font-size-lg;
+  font-weight: 700;
+  color: $color-primary;
+  white-space: nowrap;
+}
+
+.brandRole {
+  font-size: $font-size-xs;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  white-space: nowrap;
+}
+
+.collapseBtn {
+  padding: $spacing-xs;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  flex-shrink: 0;
+  &:hover { background: $color-bg-hover; color: $color-text-primary; }
+}
+
+.nav {
+  flex: 1;
+  padding: $spacing-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-sm;
+  border-radius: $radius-md;
+  color: $color-text-secondary;
+  font-size: $font-size-md;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: $transition;
+  text-decoration: none;
+
+  &:hover {
+    background: $color-bg-hover;
+    color: $color-text-primary;
+  }
+}
+
+.active {
+  background: rgba($color-primary, 0.15);
+  color: $color-primary;
+
+  .icon { color: $color-primary; }
+}
+
+.icon { flex-shrink: 0; }
+
+.footer {
+  padding: $spacing-sm $spacing-md;
+  border-top: 1px solid $sidebar-border;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.userName {
+  font-size: $font-size-sm;
+  font-weight: 600;
+  color: $color-text-primary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userRole {
+  font-size: $font-size-xs;
+  color: $color-text-muted;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  border-radius: $radius-full;
+  border: 1.5px dashed rgba($color-text-secondary, 0.25);
+  background: transparent;
+  color: $color-text-secondary;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  width: 100%;
+  transition: $transition;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-danger;
+    background: rgba($color-danger, 0.08);
+    color: $color-danger;
+  }
+}
+
+.sidebar.collapsed {
+  .footer {
+    padding: $spacing-sm;
+    align-items: center;
+  }
+
+  .logoutBtn {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: $radius-md;
+    border-style: solid;
+  }
+}

@@ -1,0 +1,15 @@
+export const ENDPOINTS = {
+  USERS: '/users',
+  USER: (id: string) => `/users/${id}`,
+  CATEGORIES: '/categories',
+  CATEGORY: (id: string) => `/categories/${id}`,
+  PRODUCTS: '/products',
+  PRODUCT: (id: string) => `/products/${id}`,
+  PRODUCT_UPLOAD_IMAGE: '/products/upload-image',
+  DETECTIONS: '/detections',
+  DETECTION: (id: string) => `/detections/${id}`,
+  INVENTORY_MOVEMENTS: '/inventory-movements',
+  INVENTORY_MOVEMENT: (id: string) => `/inventory-movements/${id}`,
+  SALES: '/sales',
+  SALE: (id: string) => `/sales/${id}`,
+} as const

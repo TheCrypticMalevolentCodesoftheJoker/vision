@@ -1,0 +1,19 @@
+@use '@shared/styles/variables' as *;
+
+.root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg;
+  padding: $spacing-lg;
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $spacing-2xl;
+}
